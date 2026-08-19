@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Comment Box</title>
+  </head>
+  <body>
+    <main>
+      <h1>Please add your comment</h1>
+      <section id="comment-section">
+        <p>
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Iure qui
+          tenetur magni beatae numquam amet deleniti at rerum nam explicabo!
+        </p>
+        <p>
+          Dicta ad alias quis natus quo voluptatibus dignissimos amet voluptas
+          rem, at, accusantium libero, rerum ut laudantium officia eligendi
+          tempore!
+        </p>
+        <p>
+          Explicabo dolorum maxime velit, non necessitatibus nihil cupiditate
+          sequi ut? Deleniti aspernatur fugiat aliquam laborum nostrum fugit
+          placeat accusamus explicabo.
+        </p>
+      </section>
+      <section>
+        <textarea name="" id="comment-box" cols="60" rows="5"></textarea>
+        <br />
+        <button id="post-btn">Post</button>
+      </section>
+    </main>
+
+    <!------------------- Write JavaScript here --------------------->
+    <script>
+      // step-1: Add event listener to the post button
+      document
+        .getElementById("post-btn")
+        .addEventListener("click", function () {
+          // step-2: get the comment inside the text area
+          const commentBox = document.getElementById("comment-box");
+          const newComment = commentBox.value;
+
+          // step-3: set the comment inside the comment section.
+          //  3.1 -> create a new element (p tag)
+          //  3.2 -> set the text of the comment as innerText of p tag
+          //  3.3 -> get the comment section
+          //  3.4 -> add the p tag using appendChild
+          const newPara = document.createElement("p");
+          newPara.innerText = newComment;
+
+          const commentSection = document.getElementById("comment-section");
+          commentSection.appendChild(newPara);
+
+          // step-4: clear the text area
+          commentBox.value = "";
+        });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Dom Events</title>
+</head>
+<body>
+    <h1>Today we will learn about the DOM Events.</h1>
+
+    <!-------------- onclick event -------------->
+    <button onclick="console.log('clicked');">Click me!!</button>
+    <br>
+    <!-- way-1 (directly set on HTML)-->
+    <button onclick="document.body.style.backgroundColor = 'Yellow'">
+        Make Yellow
+    </button>
+    <!-- way-2 (call a function) -->
+    <button onclick="makeSteelBlue()">
+        Make Steel-Blue
+    </button>
+    <!-- way-3.1 (call a function but different way) -->
+    <button id="gray-color">
+        Make Gray
+    </button>
+    <!-- way-3.2 (call a function but different way) -->
+    <button id="Violet-color">
+        Make Violet
+    </button>
+    <!-- way-4.1 [addEventListener()] -->
+    <button id="pink-color">
+        Make Pink
+    </button>
+    <!-- way-4.2 [addEventListener()] -->
+    <button id="mediumSeaGreen-color">
+        Make MediumSeaGreen
+    </button>
+    <!-- way-4.3 [addEventListener()] Final-->
+    <button id="dodgerBlue-color">
+        Make DodgerBlue
+    </button>
+
+
+    
+    <!------ JS file ------>
+    <script src="js/event.js"></script>
+</body>
+</html>

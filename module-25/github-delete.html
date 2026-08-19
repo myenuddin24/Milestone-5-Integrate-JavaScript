@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GitHub Delete System</title>
+  </head>
+  <body>
+    <main>
+      <!-- problem: delete system like github -->
+      <h1 id="secret-info">My secret Info.</h1>
+      <input id="delete-confirm" type="text" placeholder="Please type delete" />
+      <button id="delete-btn" disabled>Delete</button>
+    </main>
+
+    <!-- write JavaScript here -->
+    <script>
+      // step-1: delete button enabled
+      document
+        .getElementById("delete-confirm")
+        .addEventListener("keyup", function (event) {
+          // const deleteConfirm = document.getElementById("delete-confirm");
+          // const text = deleteConfirm.value;
+          const text = event.target.value;
+
+          const deleteBtn = document.getElementById("delete-btn");
+          if (text.toLowerCase() === "delete") {
+            deleteBtn.removeAttribute("disabled");
+          } else {
+            deleteBtn.setAttribute("disabled", true);
+          }
+        });
+      // step-2: delete confirm
+      document
+        .getElementById("delete-btn")
+        .addEventListener("click", function () {
+          const secret = document.getElementById("secret-info");
+          secret.style.display = "none";
+          document.getElementById("delete-confirm").value = "";
+        });
+    </script>
+  </body>
+</html>

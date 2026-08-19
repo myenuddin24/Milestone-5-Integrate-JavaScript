@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Event Bubble</title>
+  </head>
+  <body id="body">
+    <h1>Exploring Event Bubble</h1>
+    <p>
+      When an event occurs on a child element, it propagates step by step from
+      the child to its parent elements. This is called Event Bubbling. To stop
+      event bubbling, we use "stopPropagation()".
+    </p>
+    <section id="list-section">
+      <ul id="ul-list">
+        <li id="item-1">Lorem, ipsum.</li>
+        <li id="item-2">Ratione, minima?</li>
+        <li id="item-3">Labore, aspernatur?</li>
+        <li id="item-4">Amet, perspiciatis.</li>
+        <li id="item-5">Expedita, odio.</li>
+      </ul>
+    </section>
+
+    <!--------- JavaScript --------->
+    <script>
+      document
+        .getElementById("item-2")
+        .addEventListener("click", function (event) {
+          console.log("item-2 clicked");
+          event.stopPropagation();
+        });
+      document
+        .getElementById("ul-list")
+        .addEventListener("click", function (event) {
+          console.log("ul-list clicked");
+          event.stopPropagation();
+        });
+      document
+        .getElementById("list-section")
+        .addEventListener("click", function (event) {
+          console.log("list-section clicked");
+          event.stopPropagation();
+        });
+      document
+        .getElementById("body")
+        .addEventListener("click", function (event) {
+          console.log("body of the html clicked");
+          event.stopPropagation();
+        });
+    </script>
+  </body>
+</html>
